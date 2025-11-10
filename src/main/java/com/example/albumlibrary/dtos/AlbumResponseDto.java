@@ -1,5 +1,6 @@
 package com.example.albumlibrary.dtos;
 
+import com.example.albumlibrary.application.artist.dto.ArtistResponseDto;
 import lombok.Getter;
 import lombok.Setter;
 
