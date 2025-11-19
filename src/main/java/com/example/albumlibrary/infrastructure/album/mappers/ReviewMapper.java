@@ -14,7 +14,8 @@ public class ReviewMapper {
                 jpaEntity.getReview_id(),
                 jpaEntity.getUser().getId(),
                 jpaEntity.getRating(),
-                jpaEntity.getContent()
+                jpaEntity.getContent(),
+                jpaEntity.getCreatedAt()
         );
     }
 
@@ -25,6 +26,7 @@ public class ReviewMapper {
         entity.setContent(review.getContent());
         entity.setAlbum(album);
         entity.setUser(user);
+        entity.setCreatedAt(review.getCreatedAt());
         return entity;
     }
 

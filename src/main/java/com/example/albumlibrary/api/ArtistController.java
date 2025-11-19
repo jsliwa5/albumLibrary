@@ -2,7 +2,7 @@ package com.example.albumlibrary.api;
 
 import com.example.albumlibrary.application.artist.ArtistCommandService;
 import com.example.albumlibrary.application.artist.ArtistQueryService;
-import com.example.albumlibrary.dtos.AlbumRequestDto;
+
 import com.example.albumlibrary.application.artist.commands.CreateArtistCommand;
 import com.example.albumlibrary.application.artist.dto.ArtistResponseDto;
 import com.example.albumlibrary.infrastructure.artist.ArtistJpaEntity;

@@ -6,9 +6,10 @@ public interface AlbumRepository {
 
     Album findById(Long id);
     Album findByTitle(String name);
-    void save(Album album);
+    Album save(Album album);
     void deleteById(Long id);
     List<Album> findRandomAlbums(int howMany);
 
 
+    List<Review> getLastReviews(Integer limit);
 }

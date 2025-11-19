@@ -4,6 +4,8 @@ import com.example.albumlibrary.infrastructure.user.UserJpaEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 
 @Getter
 @Setter
@@ -19,6 +21,7 @@ public class ReviewJpaEntity {
 
     private Integer rating;
     private String content;
+    private LocalDateTime createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "album_id", nullable = false)

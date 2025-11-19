@@ -56,8 +56,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             if (username != null && authentication == null) {
 
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);
+                System.out.println(userDetails.getAuthorities());
 
                 if (jwtService.isTokenValid(jwt, userDetails)) {
+
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails,
                             null,
@@ -69,6 +71,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
             filterChain.doFilter(request, response);
+            System.out.println("tu jest git");
 
         } catch (Exception e) {
             handlerExceptionResolver.resolveException(request, response, null, e);

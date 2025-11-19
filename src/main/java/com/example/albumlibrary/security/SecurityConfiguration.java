@@ -32,7 +32,7 @@ public class SecurityConfiguration {
     private final HandlerExceptionResolver handlerExceptionResolver;
     //private final ApiKeyAuthFilter apiKeyAuthFilter;
 
-    public SecurityConfiguration(@Lazy UserSecurityService userService,
+    public SecurityConfiguration(UserSecurityService userService,
                                  JwtService jwtService,
                                  HandlerExceptionResolver handlerExceptionResolver
                                  //ApiKeyAuthFilter apiKeyAuthFilter
@@ -52,7 +52,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/albums/**", "/artists/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/albums/**", "/artists/**").hasRole("USER")
                         //.requestMatchers(HttpMethod.POST, "/albums/**", "/artists/**").permitAll() //just for testing
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/**", "/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .csrf(AbstractHttpConfigurer::disable)

@@ -17,4 +17,9 @@ public interface AlbumJpaRepository extends JpaRepository<AlbumJpaEntity, Long> 
     List<AlbumJpaEntity> findRandomAlbums(@Param("n") int n);
 
     AlbumJpaEntity findByTitle(String name);
+
+    @Query("SELECT r FROM ReviewJpaEntity r ORDER BY r.createdAt DESC LIMIT :limit")
+    List<ReviewJpaEntity> findLastReviews(@Param("limit") int limit);
+
+
 }

@@ -1,6 +1,6 @@
 package com.example.albumlibrary.security;
 
-import com.example.albumlibrary.dtos.AuthRequestDto;
+
 import com.example.albumlibrary.infrastructure.user.UserJpaEntity;
 import com.example.albumlibrary.infrastructure.user.UserJpaRepository;
 import com.example.albumlibrary.infrastructure.user.mapper.UserMapper;
@@ -34,14 +34,14 @@ public class UserSecurityService implements UserDetailsService {
         return userMapper.toSecurityDetails(userEntity, List.of("ROLE_USER"));
     }
 
-    public UserJpaEntity authenticate(AuthRequestDto authRequestDto) {
-        authenticationProvider.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        authRequestDto.getUsername(),
-                        authRequestDto.getPassword()
-                )
-        );
-
-        return userRepository.findByUsername(authRequestDto.getUsername());
-    }
+//    public UserJpaEntity authenticate(AuthRequestDto authRequestDto) {
+//        authenticationProvider.authenticate(
+//                new UsernamePasswordAuthenticationToken(
+//                        authRequestDto.getUsername(),
+//                        authRequestDto.getPassword()
+//                )
+//        );
+//
+//        return userRepository.findByUsername(authRequestDto.getUsername());
+//    }
 }
